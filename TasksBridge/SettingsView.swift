@@ -3,11 +3,16 @@ import SwiftUI
 struct SettingsView: View {
     @ObservedObject var model: AppModel
     @ObservedObject var auth: GoogleAuth
+    @ObservedObject var mcpAuth: GoogleAuth
 
     @State private var clientID = ""
     @State private var clientSecret = ""
     @State private var signingIn = false
     @State private var signInError: String?
+    @State private var mcpClientID = ""
+    @State private var mcpClientSecret = ""
+    @State private var mcpSigningIn = false
+    @State private var mcpSignInError: String?
     @AppStorage("showMenuBarIcon") private var showMenuBarIcon = true
     @State private var workSource = ""
     @AppStorage(EventMonitor.Keys.enabled) private var menuEventEnabled = true
@@ -36,6 +41,7 @@ struct SettingsView: View {
             .frame(width: Self.columnWidth)
             Form {
                 googleSection
+                mcpSection
                 listsSection
                 workSection
                 remindersSection
@@ -48,6 +54,8 @@ struct SettingsView: View {
         .onAppear {
             clientID = auth.clientConfig?.clientID ?? ""
             clientSecret = auth.clientConfig?.clientSecret ?? ""
+            mcpClientID = mcpAuth.clientConfig?.clientID ?? ""
+            mcpClientSecret = mcpAuth.clientConfig?.clientSecret ?? ""
             model.refreshRemindersAccess()
             model.refreshCalendarAccounts()
             workSource = model.workSourceID
@@ -99,6 +107,34 @@ struct SettingsView: View {
             if !auth.isSignedIn {
                 Text("Client ID e secret vengono dal tuo progetto Google Cloud (client OAuth di tipo «App desktop») e restano nel Portachiavi.")
             }
+        }
+    }
+
+    /// Optional second sign-in: the REST API drops task times, Google's MCP server
+    /// exposes them. Read-only, separate client, everything else stays on REST.
+    @ViewBuilder private var mcpSection: some View {
+        Section {
+            if mcpAuth.isSignedIn {
+                LabeledContent("Stato") {
+                    Label("Connesso", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                }
+                Button("Disconnetti", role: .destructive) { mcpAuth.signOut() }
+            } else {
+                TextField("Client ID (MCP)", text: $mcpClientID)
+                SecureField("Client secret (MCP)", text: $mcpClientSecret)
+                HStack {
+                    Button(mcpSigningIn ? "Completa l'accesso nel browser…" : "Accedi per gli orari", action: signInMCP)
+                        .disabled(mcpClientID.isEmpty || mcpClientSecret.isEmpty || mcpSigningIn)
+                    if mcpSigningIn { ProgressView().controlSize(.small) }
+                }
+                if let mcpSignInError {
+                    Text(mcpSignInError).font(.callout).foregroundStyle(.red)
+                }
+            }
+        } header: {
+            Text("Orari dei task (facoltativo)")
+        } footer: {
+            Text("L'API di Google Tasks dà solo la data: senza questa connessione i promemoria restano giornalieri. Per gli orari serve un secondo client OAuth «App desktop» con l'opzione «Use this client for an AI-powered agent» attiva, e il servizio tasksmcp.googleapis.com abilitato nel progetto Google Cloud. Accesso in sola lettura; credenziali nel Portachiavi, separate da quelle principali.")
         }
     }
 
@@ -257,6 +293,23 @@ struct SettingsView: View {
             Text("Sincronizzazione")
         } footer: {
             Text("Senza icona TasksBridge continua a sincronizzare. Per aprire questa finestra, apri TasksBridge da Spotlight o dal Finder.")
+        }
+    }
+
+    private func signInMCP() {
+        if !mcpAuth.isSignedIn {
+            mcpAuth.saveClientConfig(OAuthClientConfig(clientID: mcpClientID, clientSecret: mcpClientSecret))
+        }
+        mcpSigningIn = true
+        mcpSignInError = nil
+        Task {
+            defer { mcpSigningIn = false }
+            do {
+                try await mcpAuth.signIn()
+                model.syncNow()
+            } catch {
+                mcpSignInError = error.localizedDescription
+            }
         }
     }
 
