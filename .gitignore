@@ -1,0 +1,9 @@
+.DS_Store
+build/
+xcuserdata/
+*.xcuserstate
+
+# Local only: icon and interface drafts, the Live Activity prototype, personal tool settings
+design/
+prototipi/
+.claude/

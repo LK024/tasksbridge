@@ -1,0 +1,409 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		7B1D0000000000000000001C /* TasksBridgeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7B1D00000000000000000011; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7B1D0000000000000000001D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7B1D0000000000000000000A;
+			proxyType = 1;
+			remoteGlobalIDString = 7B1D00000000000000000014;
+			remoteInfo = TasksBridgeWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7B1D0000000000000000001B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7B1D0000000000000000001C,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		7B1D00000000000000000001 /* TasksBridge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TasksBridge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7B1D00000000000000000011 /* TasksBridgeWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TasksBridgeWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		7B1D00000000000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+		7B1D0000000000000000001F /* TasksBridgeWidgets-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "TasksBridgeWidgets-Info.plist"; sourceTree = "<group>"; };
+		7B1D00000000000000000020 /* TasksBridge.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "TasksBridge.entitlements"; sourceTree = "<group>"; };
+		7B1D00000000000000000021 /* TasksBridgeWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "TasksBridgeWidgets.entitlements"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		7B1D00000000000000000003 /* TasksBridge */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TasksBridge;
+			sourceTree = "<group>";
+		};
+		7B1D00000000000000000013 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		7B1D00000000000000000012 /* TasksBridgeWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TasksBridgeWidgets;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7B1D00000000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B1D00000000000000000016 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		7B1D00000000000000000005 = {
+			isa = PBXGroup;
+			children = (
+				7B1D00000000000000000002,
+				7B1D00000000000000000020,
+				7B1D0000000000000000001F,
+				7B1D00000000000000000021,
+				7B1D00000000000000000003,
+				7B1D00000000000000000013,
+				7B1D00000000000000000012,
+				7B1D00000000000000000006,
+			);
+			sourceTree = "<group>";
+		};
+		7B1D00000000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7B1D00000000000000000001,
+				7B1D00000000000000000011,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7B1D00000000000000000007 /* TasksBridge */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7B1D0000000000000000000C;
+			buildPhases = (
+				7B1D00000000000000000008,
+				7B1D00000000000000000004,
+				7B1D00000000000000000009,
+				7B1D0000000000000000001B,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7B1D0000000000000000001E,
+			);
+			fileSystemSynchronizedGroups = (
+				7B1D00000000000000000003,
+				7B1D00000000000000000013,
+			);
+			name = TasksBridge;
+			packageProductDependencies = (
+			);
+			productName = TasksBridge;
+			productReference = 7B1D00000000000000000001;
+			productType = "com.apple.product-type.application";
+		};
+		7B1D00000000000000000014 /* TasksBridgeWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7B1D00000000000000000018;
+			buildPhases = (
+				7B1D00000000000000000015,
+				7B1D00000000000000000016,
+				7B1D00000000000000000017,
+			);
+			buildRules = (
+			);
+			dependencies = (
+
+			);
+			fileSystemSynchronizedGroups = (
+				7B1D00000000000000000012,
+				7B1D00000000000000000013,
+			);
+			name = TasksBridgeWidgets;
+			packageProductDependencies = (
+			);
+			productName = TasksBridgeWidgets;
+			productReference = 7B1D00000000000000000011;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7B1D0000000000000000000A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					7B1D00000000000000000007 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					7B1D00000000000000000014 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = 7B1D0000000000000000000B;
+			developmentRegion = it;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				it,
+				Base,
+			);
+			mainGroup = 7B1D00000000000000000005;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7B1D00000000000000000006;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7B1D00000000000000000007,
+				7B1D00000000000000000014,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7B1D00000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B1D00000000000000000017 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7B1D00000000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B1D00000000000000000015 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7B1D0000000000000000001E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7B1D00000000000000000014;
+			targetProxy = 7B1D0000000000000000001D;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		7B1D0000000000000000000D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		7B1D0000000000000000000E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		7B1D0000000000000000000F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Manual;
+				DEVELOPMENT_TEAM = X5GCB9AMNH;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 0.2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TasksBridge;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = TasksBridge.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.luigiquitadamo.TasksBridge;
+			};
+			name = Debug;
+		};
+		7B1D00000000000000000010 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Manual;
+				DEVELOPMENT_TEAM = X5GCB9AMNH;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 0.2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TasksBridge;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = TasksBridge.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.luigiquitadamo.TasksBridge;
+			};
+			name = Release;
+		};
+		7B1D00000000000000000019 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Manual;
+				DEVELOPMENT_TEAM = X5GCB9AMNH;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 0.2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TasksBridge;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				CODE_SIGN_ENTITLEMENTS = TasksBridgeWidgets.entitlements;
+				INFOPLIST_FILE = "TasksBridgeWidgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.luigiquitadamo.TasksBridge.Widgets;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		7B1D0000000000000000001A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Manual;
+				DEVELOPMENT_TEAM = X5GCB9AMNH;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 0.2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TasksBridge;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				CODE_SIGN_ENTITLEMENTS = TasksBridgeWidgets.entitlements;
+				INFOPLIST_FILE = "TasksBridgeWidgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.luigiquitadamo.TasksBridge.Widgets;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7B1D0000000000000000000B /* Build configuration list for PBXProject "TasksBridge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7B1D0000000000000000000D /* Debug */,
+				7B1D0000000000000000000E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7B1D0000000000000000000C /* Build configuration list for PBXNativeTarget "TasksBridge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7B1D0000000000000000000F /* Debug */,
+				7B1D00000000000000000010 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7B1D00000000000000000018 /* Build configuration list for PBXNativeTarget "TasksBridgeWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7B1D00000000000000000019 /* Debug */,
+				7B1D0000000000000000001A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7B1D0000000000000000000A /* Project object */;
+}

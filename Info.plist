@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.luigiquitadamo.TasksBridge</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>tasksbridge</string>
+			</array>
+		</dict>
+	</array>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>TasksBridge apre gli eventi cliccati nei widget nella finestra di Google Calendar già aperta, invece di aprirne una nuova.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>TasksBridge legge i tuoi eventi per mostrarli nei suoi widget.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>TasksBridge copia i tuoi Google Tasks in Promemoria e riporta su Google i promemoria che segni come completati.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>TasksBridge copia i tuoi Google Tasks in Promemoria e riporta su Google i promemoria che segni come completati.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>NSSupportsAutomaticTermination</key>
+	<false/>
+	<key>NSSupportsSuddenTermination</key>
+	<false/>
+</dict>
+</plist>
