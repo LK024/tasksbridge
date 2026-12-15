@@ -86,3 +86,7 @@ Usa `install.sh` anche per gli aggiornamenti: lascia registrata una sola copia d
 L'app non raccoglie né invia dati a terzi: [informativa sulla privacy](https://lk024.github.io/tasksbridge/privacy.html). `index.html` e `privacy.html` in questa cartella sono le pagine di quel sito.
 
 Progetto indipendente, non affiliato a Google né ad Apple.
+
+## Licenza
+
+[MIT](LICENSE): puoi usare, modificare e ridistribuire il codice, mantenendo la nota di copyright.
