@@ -11,7 +11,7 @@ final class SettingsWindow {
 
     func show(model: AppModel) {
         if window == nil {
-            let host = NSHostingController(rootView: SettingsView(model: model, auth: model.auth))
+            let host = NSHostingController(rootView: SettingsView(model: model, auth: model.auth, mcpAuth: model.mcpAuth))
             // The window is not resized automatically with the form (with every section expanded it could
             // outgrow the screen): it is sized in `fit`, and the columns scroll if they ever need to.
             host.sizingOptions = []

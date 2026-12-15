@@ -35,9 +35,15 @@ final class AppModel: ObservableObject {
     }
 
     let auth = GoogleAuth()
+    /// Separate, optional sign-in for the Google Tasks MCP server (read-only),
+    /// used only to recover scheduled times. Its own client and Keychain entries.
+    let mcpAuth = GoogleAuth(clientKey: "mcp-oauth-client", tokenKey: "mcp-oauth-token",
+                             scope: GoogleAuth.tasksReadonlyScope,
+                             legacyGrantedScopes: [GoogleAuth.tasksReadonlyScope])
     let reminders = RemindersStore()
     private lazy var api = GoogleTasksAPI(auth: auth)
-    private lazy var engine = SyncEngine(api: api, reminders: reminders)
+    private lazy var mcp = GoogleTasksMCP(auth: mcpAuth)
+    private lazy var engine = SyncEngine(api: api, mcp: mcp, reminders: reminders)
     lazy var agenda = CalendarAgenda(store: reminders.store)
     /// The event on now, for the menu bar's event item.
     lazy var eventMonitor = EventMonitor(store: reminders.store, agenda: agenda)

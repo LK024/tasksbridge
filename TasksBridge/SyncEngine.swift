@@ -23,6 +23,14 @@ struct TaskRecord: Codable {
     var parentID: String?
     /// "YYYY-MM-DD"
     var due: String?
+    /// "HH:MM" scheduled time recovered via the MCP server, when known. Optional so
+    /// state.json files written before this existed still decode.
+    var dueTime: String?
+    /// IANA time zone of `dueTime`, as reported by Google.
+    var dueTimeZone: String?
+    /// MCP-side id of this task, recorded only after an unambiguous match.
+    /// Annotation only: identity stays the REST id this record is keyed by.
+    var mcpTaskID: String?
     var isCompleted: Bool
     var completedAt: Date?
     /// Stored in the reminder's URL field; also used to find the reminder again if its identifier changes.
@@ -37,6 +45,11 @@ struct TaskRecord: Codable {
         notes = task.notes
         parentID = task.parent
         due = task.due.map { String($0.prefix(10)) }
+        // Keep the known time across REST updates; the MCP enrichment refreshes or
+        // clears it on the next successful pass. No date, no time.
+        dueTime = due == nil ? nil : previous?.dueTime
+        dueTimeZone = due == nil ? nil : previous?.dueTimeZone
+        mcpTaskID = previous?.mcpTaskID
         isCompleted = task.isCompleted
         completedAt = RFC3339.date(from: task.completed)
         link = task.webViewLink ?? "tasksbridge://task/\(task.id)"
@@ -91,12 +104,14 @@ final class SyncEngine {
     var remindersChanged = true
 
     private let api: GoogleTasksAPI
+    private let mcp: GoogleTasksMCP
     let reminders: RemindersStore
     private(set) var state = SyncState.load()
     private let fullSyncInterval: TimeInterval = 6 * 3600
 
-    init(api: GoogleTasksAPI, reminders: RemindersStore) {
+    init(api: GoogleTasksAPI, mcp: GoogleTasksMCP, reminders: RemindersStore) {
         self.api = api
+        self.mcp = mcp
         self.reminders = reminders
     }
 
@@ -214,9 +229,22 @@ final class SyncEngine {
         }
         if fullSync { s.lastFullSync = now }
 
+        // Enrich with scheduled times from the MCP server, when configured. A failure
+        // (or no MCP sign-in) leaves records exactly as REST made them, known times included.
+        var enrichmentChanged = false
+        if mcp.isConfigured {
+            do {
+                enrichmentChanged = enrich(&s, with: try await mcp.listTasks())
+            } catch {
+                log.error("MCP enrichment failed, keeping REST data: \(error.localizedDescription)")
+            }
+        }
+
         // Nothing new on Google and nothing touched in Reminders: skip the local pass and the disk write.
         // (Only `lastFetch` moved; losing it on quit just means a slightly larger fetch next launch.)
-        guard force || fetchedAnything || remindersChanged else {
+        // An enrichment change counts as news, so newly recovered times reach Reminders
+        // even when REST had nothing new.
+        guard force || fetchedAnything || remindersChanged || enrichmentChanged else {
             state = s
             return summary(of: s, lists: calendars.count, pushed: 0, light: true)
         }
@@ -325,8 +353,8 @@ final class SyncEngine {
         let url = URL(string: record.link)
         if r.url != url { r.url = url }
 
-        let due = record.due.flatMap(Self.dayComponents)
-        if !Self.sameDay(r.dueDateComponents, due) { r.dueDateComponents = due }
+        let due = Self.dueComponents(record)
+        if !Self.sameDue(r.dueDateComponents, due) { r.dueDateComponents = due }
 
         if r.isCompleted != record.isCompleted { r.isCompleted = record.isCompleted }
         if record.isCompleted, let completedAt = record.completedAt,
@@ -335,18 +363,99 @@ final class SyncEngine {
         }
     }
 
-    /// All-day date components (no hour), as Reminders uses for date-only reminders.
-    private static func dayComponents(_ day: String) -> DateComponents? {
+    /// Date components for a record: all-day when no scheduled time is known,
+    /// otherwise complete with hour/minute and the task's own time zone.
+    private static func dueComponents(_ record: TaskRecord) -> DateComponents? {
+        guard let day = record.due else { return nil }
         let parts = day.split(separator: "-").compactMap { Int($0) }
         guard parts.count == 3 else { return nil }
-        return DateComponents(calendar: Calendar(identifier: .gregorian), year: parts[0], month: parts[1], day: parts[2])
+        var components = DateComponents(calendar: Calendar(identifier: .gregorian),
+                                        year: parts[0], month: parts[1], day: parts[2])
+        if let time = record.dueTime {
+            let hm = time.split(separator: ":").compactMap { Int($0) }
+            if hm.count == 2 {
+                components.hour = hm[0]
+                components.minute = hm[1]
+                components.timeZone = record.dueTimeZone.flatMap { TimeZone(identifier: $0) }
+            }
+        }
+        return components
     }
 
-    private static func sameDay(_ a: DateComponents?, _ b: DateComponents?) -> Bool {
+    private static func sameDue(_ a: DateComponents?, _ b: DateComponents?) -> Bool {
         switch (a, b) {
         case (nil, nil): return true
-        case let (a?, b?): return a.year == b.year && a.month == b.month && a.day == b.day && a.hour == nil
+        case let (a?, b?):
+            return a.year == b.year && a.month == b.month && a.day == b.day
+                && a.hour == b.hour && a.minute == b.minute
+                && a.timeZone?.identifier == b.timeZone?.identifier
         default: return false
         }
+    }
+
+    // MARK: MCP enrichment
+
+    /// Copies scheduled times from MCP tasks onto REST records. Matching is
+    /// deliberately strict, because MCP ids are not REST ids and a wrong match
+    /// would put a time on the wrong reminder: first by the MCP id recorded from
+    /// a previous unambiguous match, then by identical link, then by a
+    /// title+date+state combination that is unique on both sides. Anything
+    /// ambiguous is logged and left alone. Returns true if any record changed.
+    private func enrich(_ s: inout SyncState, with mcpTasks: [MCPTask]) -> Bool {
+        let records = s.tasks // snapshot: matching only reads, applying happens after
+        var unmatchedRecords = Set(records.keys)
+        var unmatchedMCP = Set(mcpTasks.indices)
+        var matches: [(taskID: String, mcp: MCPTask)] = []
+
+        func match(recordKey: (TaskRecord) -> String?, mcpKey: (MCPTask) -> String?) {
+            var recordsByKey: [String: [String]] = [:]
+            for taskID in unmatchedRecords {
+                if let key = records[taskID].flatMap(recordKey) { recordsByKey[key, default: []].append(taskID) }
+            }
+            var mcpByKey: [String: [Int]] = [:]
+            for index in unmatchedMCP {
+                if let key = mcpKey(mcpTasks[index]) { mcpByKey[key, default: []].append(index) }
+            }
+            for (key, taskIDs) in recordsByKey {
+                guard let indices = mcpByKey[key] else { continue }
+                guard taskIDs.count == 1, indices.count == 1 else {
+                    log.info("MCP enrichment: ambiguous match skipped (\(taskIDs.count) records, \(indices.count) MCP tasks)")
+                    continue
+                }
+                matches.append((taskIDs[0], mcpTasks[indices[0]]))
+                unmatchedRecords.remove(taskIDs[0])
+                unmatchedMCP.remove(indices[0])
+            }
+        }
+
+        match(recordKey: { $0.mcpTaskID }, mcpKey: { $0.id })
+        match(recordKey: { $0.link.hasPrefix("tasksbridge://") ? nil : $0.link }, mcpKey: { $0.link })
+        match(
+            recordKey: { record in record.due.map { "\(record.title)|\($0)|\(record.isCompleted)" } },
+            mcpKey: { task in
+                guard let date = task.scheduledDate, let completed = task.isCompleted else { return nil }
+                return "\(task.title ?? "")|\(date)|\(completed)"
+            }
+        )
+
+        var changed = false
+        for (taskID, mcpTask) in matches {
+            guard var record = s.tasks[taskID] else { continue }
+            // REST owns the date: if MCP disagrees about the day, trust REST and
+            // do not graft a time from a different day onto this record.
+            if let scheduledDate = mcpTask.scheduledDate, scheduledDate != record.due {
+                log.info("MCP enrichment: date mismatch for task \(taskID), time not applied")
+                continue
+            }
+            let before = (record.dueTime, record.dueTimeZone, record.mcpTaskID)
+            record.mcpTaskID = mcpTask.id
+            record.dueTime = record.due == nil ? nil : mcpTask.scheduledTime
+            record.dueTimeZone = record.dueTime == nil ? nil : mcpTask.timeZone
+            if (record.dueTime, record.dueTimeZone, record.mcpTaskID) != before {
+                s.tasks[taskID] = record
+                changed = true
+            }
+        }
+        return changed
     }
 }
